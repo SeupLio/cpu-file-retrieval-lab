@@ -3,24 +3,32 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /lab
 
 FROM python-base AS llama-build
+RUN sed -i 's|http://deb.debian.org|https://mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-RUN mkdir /src && curl -fsSL --retry 3 \
-    https://codeload.github.com/ggml-org/llama.cpp/tar.gz/36d818e161c400eb856e4591be49f422fbeeea53 \
-    -o /tmp/llama.tar.gz && tar -xzf /tmp/llama.tar.gz -C /src --strip-components=1 \
+COPY docker/ /tmp/docker-src/
+RUN mkdir /src \
+    && if [ -f /tmp/docker-src/llama-src.tgz ]; then \
+         tar -xzf /tmp/docker-src/llama-src.tgz -C /src --strip-components=1; \
+       else \
+         curl -fsSL --retry 3 \
+           https://codeload.github.com/ggml-org/llama.cpp/tar.gz/36d818e161c400eb856e4591be49f422fbeeea53 \
+           -o /tmp/llama.tar.gz && tar -xzf /tmp/llama.tar.gz -C /src --strip-components=1; \
+       fi \
     && cmake -S /src -B /build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_CUDA=OFF \
        -DLLAMA_BUILD_UI=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
     && cmake --build /build --target llama-server --parallel 2
 
 FROM python-base AS lab
 COPY docker/framework-lock.txt .
+RUN sed -i 's|http://deb.debian.org|https://mirrors.aliyun.com|g' /etc/apt/sources.list.d/debian.sources
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libstdc++6 \
     && rm -rf /var/lib/apt/lists/* \
-    && python -m pip install --no-cache-dir -r framework-lock.txt \
-    && python -m pip install --no-cache-dir -c framework-lock.txt torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu \
-    && python -m pip install --no-cache-dir -c framework-lock.txt transformers==5.3.0 && python -m pip check
-COPY docker/fetch_models.py /tmp/fetch_models.py
-RUN HF_HUB_DISABLE_XET=1 python /tmp/fetch_models.py && rm /tmp/fetch_models.py
+    && python -m pip install --no-cache-dir -i https://mirrors.aliyun.com/pypi/simple/ -r framework-lock.txt \
+    && python -m pip install --no-cache-dir -c framework-lock.txt -i https://mirrors.aliyun.com/pypi/simple/ --find-links https://mirrors.aliyun.com/pytorch-wheels/cpu/ torch==2.9.1 \
+    && python -m pip install --no-cache-dir -c framework-lock.txt -i https://mirrors.aliyun.com/pypi/simple/ transformers==5.3.0 && python -m pip check
+COPY models/ /models/
+RUN python -c "from hashlib import sha256; from pathlib import Path; f=Path('/models/generator/qwen2.5-0.5b-instruct-q4_k_m.gguf').open('rb'); h=sha256(); [h.update(b) for b in iter(lambda: f.read(1048576), b'')]; assert h.hexdigest()=='74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db', h.hexdigest()"
 COPY --from=llama-build /build/bin/ /opt/llama/
 COPY --from=llama-build /src/LICENSE /opt/llama/LICENSE
 COPY benchmark/third_party/beir/LICENSE /models/encoder/LICENSE

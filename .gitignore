@@ -8,3 +8,4 @@ results/*
 !results/*.jsonl
 !results/*.csv
 .env
+docker/llama-src.tgz

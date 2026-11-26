@@ -1,0 +1,1 @@
+{"stage": "document_embedding", "chunks": 8045, "dimensions": 384, "batch_size": 32, "threads": 4, "doc_embed_s": 155.52828268200005}

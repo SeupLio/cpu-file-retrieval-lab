@@ -1,0 +1,14 @@
+{"index": "graph", "build": "M=8,efConstruction=100", "bytes": 494904, "method": "measured"}
+{"index": "graph", "build": "M=16,efConstruction=100", "bytes": 916884, "method": "measured"}
+{"index": "graph", "build": "M=32,efConstruction=100", "bytes": 1730452, "method": "measured"}
+{"index": "cluster", "build": "m=128,nbits=8,nlist=32", "bytes": 1504572, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=128,nbits=8,nlist=64", "bytes": 1553980, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=128,nbits=8,nlist=128", "bytes": 1652796, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=16,nbits=4,nlist=64", "bytes": 284300, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=16,nbits=8,nlist=64", "bytes": 652940, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=48,nbits=4,nlist=64", "bytes": 541740, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=48,nbits=8,nlist=64", "bytes": 910380, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=96,nbits=4,nlist=64", "bytes": 927900, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=96,nbits=8,nlist=64", "bytes": 1296540, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=128,nbits=4,nlist=64", "bytes": 1185340, "method": "analytic, verified against measured index_bytes()"}
+{"index": "cluster", "build": "m=128,nbits=8,nlist=64", "bytes": 1553980, "method": "analytic, verified against measured index_bytes()"}
