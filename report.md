@@ -3,7 +3,7 @@
 - 姓名：李培硕
 - 学号：2026104519
 - GitHub 分支：[SeupLio/cpu-file-retrieval-lab @ 2026104519](https://github.com/SeupLio/cpu-file-retrieval-lab/tree/2026104519)
-- 代码提交号：`COMMIT_HASH`（见第 6 节复现说明）
+- 代码提交号：`ade1d1781f2c8db2818015546a076438b008c95c`（见第 6 节复现说明）
 
 ## 1. 任务与实验设置
 
@@ -191,7 +191,7 @@ M 翻倍使边数约翻倍（空间 483→895→1690 KiB），建库时间超线
 
 ## 6. 复现说明
 
-- 代码提交号：`COMMIT_HASH`（分支 2026104519；报告在该提交之后的提交中补记提交号，索引代码与结果以该提交为准）。
+- 代码提交号：`ade1d1781f2c8db2818015546a076438b008c95c`（分支 2026104519；报告在该提交之后的提交中补记提交号，索引代码与结果以该提交为准）。
 - 环境：i9-12900H / 16 GB 宿主机，Docker Desktop 7.6 GiB，容器 4 vCPU；NumPy 1.26.4、PyTorch 2.9.1+cpu、transformers 5.3.0；`LAB_BLAS_THREADS=1`、`LAB_MODEL_THREADS=4`、llama-server `-t 4 -tb 4 -ngl 0`；容器运行期断网。
 - 与课程仓库的差异（仅下载渠道，模型经 sha256 校验字节级一致）：apt/pip/torch 换阿里云镜像；模型从 ModelScope 预下载后 COPY；llama.cpp 源码包本地化（Dockerfile 保留 codeload 回退）。详见第 3 节与提交 diff。
 
